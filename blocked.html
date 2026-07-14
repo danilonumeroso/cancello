@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site blocked</title>
+    <style>
+      :root { color-scheme: light dark; --accent: #ef6c35; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: grid; place-items: center; text-align: center;
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #1c1c1e; color: #f2f2f2;
+      }
+      @media (prefers-color-scheme: light) { body { background: #f4f4f5; color: #1a1a1a; } }
+      .card { padding: 40px; max-width: 420px; }
+      .icon { font-size: 56px; margin-bottom: 12px; }
+      h1 { font-size: 24px; margin: 0 0 8px; }
+      p { color: #9ca3af; margin: 0 0 6px; }
+      .domain {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--accent); font-weight: 600; word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="icon">🚪</div>
+      <h1>Site blocked</h1>
+      <p><span class="domain" id="domain">This site</span> is blocked by Cancello.</p>
+      <p>Remove it from the extension's list if you want to unblock it.</p>
+    </div>
+    <script>
+      // Show the blocked domain, passed in the query string by the redirect rule.
+      const d = new URLSearchParams(location.search).get("d");
+      if (d) document.getElementById("domain").textContent = d;
+    </script>
+  </body>
+</html>
